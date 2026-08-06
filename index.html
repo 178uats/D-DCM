@@ -6,13 +6,16 @@
     <title>Grimorio & Tracker D&D 5E - iPod Touch</title>
     <style>
         :root {
-            --bg-color: #0f0f12;
-            --card-bg: #1a1a24;
-            --accent-gold: #d4af37;
-            --text-color: #e0e0e0;
-            --text-muted: #a0a0b0;
-            --border-color: #2a2a3a;
-            --active-blue: #3b82f6;
+            /* NUEVA PALETA DE COLORES CIAN/PLATEADO */
+            --bg-color: #080a0c;          /* Fondo muy oscuro con tinte cian */
+            --card-bg: #101418;           /* Tarjetas oscuras neutras */
+            --accent-gold: #88ccff;       /* Acento principal: Azul cian brillante (reemplaza oro) */
+            --text-color: #e0e0e0;        /* Texto principal */
+            --text-muted: #8090a0;        /* Texto secundario gris azulado */
+            --border-color: #202830;      /* Bordes sutiles gris azulado */
+            --active-blue: #3b82f6;       /* Azul de acción (se mantiene similar) */
+            --bg-input: #181c22;          /* Fondo de inputs */
+            --btn-reset-bg: #c62828;      /* Rojo para reset (se mantiene por seguridad) */
         }
 
         * {
@@ -30,12 +33,15 @@
             line-height: 1.4;
         }
 
+        /* FAVICON INTEGRADO (Libro de conjuros cian) */
+        <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='20' y='10' width='60' height='80' rx='5' fill='%23101418' stroke='%2388ccff' stroke-width='5'/><line x1='30' y1='30' x2='70' y2='30' stroke='%2388ccff' stroke-width='4'/><line x1='30' y1='50' x2='70' y2='50' stroke='%2388ccff' stroke-width='4'/><line x1='30' y1='70' x2='60' y2='70' stroke='%2388ccff' stroke-width='4'/><path d='M80 15 L95 5 L85 20 Z' fill='%23e0e0e0'/></svg>">
+
         /* Cabecera pegajosa */
         header {
             position: sticky;
             top: 0;
             z-index: 100;
-            background-color: rgba(15, 15, 18, 0.95);
+            background-color: rgba(8, 10, 12, 0.95); /* Actualizado con bg-color */
             backdrop-filter: blur(8px);
             border-bottom: 1px solid var(--border-color);
             padding: 8px 10px;
@@ -60,7 +66,7 @@
         input[type="text"], select {
             width: 100%;
             padding: 7px;
-            background: #252533;
+            background: var(--bg-input); /* Usando variable */
             border: 1px solid var(--border-color);
             border-radius: 6px;
             color: #fff;
@@ -96,7 +102,7 @@
         }
 
         .btn-reset {
-            background: #a82323;
+            background: var(--btn-reset-bg); /* Usando variable */
             color: white;
             border: none;
             padding: 4px 8px;
@@ -113,7 +119,7 @@
         }
 
         .slot-box {
-            background: #222230;
+            background: rgba(255,255,255,0.03); /* Fondo ligero neutro */
             border: 1px solid var(--border-color);
             border-radius: 6px;
             padding: 4px;
@@ -172,7 +178,7 @@
             border-radius: 8px;
             padding: 10px;
             margin-bottom: 10px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.5); /* Sombra más densa */
         }
 
         .spell-header {
@@ -203,7 +209,7 @@
             font-size: 11px;
             color: var(--text-muted);
             margin-bottom: 8px;
-            background: rgba(0,0,0,0.2);
+            background: rgba(0,0,0,0.3); /* Fondo meta más oscuro */
             padding: 6px;
             border-radius: 4px;
         }
@@ -216,7 +222,7 @@
 
         .spell-higher {
             font-size: 11px;
-            background: rgba(212, 175, 55, 0.1);
+            background: rgba(136, 204, 255, 0.08); /* Usando acento cian */
             border-left: 2px solid var(--accent-gold);
             padding: 4px 6px;
             margin-top: 6px;
@@ -367,7 +373,7 @@ const spells = [
     { name: "Arma Espiritual (Spiritual Weapon)", level: 2, school: "Evocación", time: "1 acción bonus", range: "60 pies", comp: "V, S", dur: "1 minuto", classes: "Clérigo", desc: "Arma flotante ataca cuerpo a cuerpo (1d8 + Mod.). Puedes moverla 20 pies y atacar como acción bonus.", higher: "+1d8 por cada dos niveles superiores a 2." },
 
     // Nivel 3
-    { name: "Bola de Fuego (Fireball)", level: 3, school: "Evocación", time: "1 acción", range: "150 pies (45 m)", comp: "V, S, M (guano/azufre)", dur: "Instantánea", classes: "Hechicero, Mago", desc: "Estallido en esfera de 20 pies de radio. Salvación de Destreza o 8d6 de daño de fuego (mitad si supera).", higher: "+1d6 de daño por nivel superior a 3." },
+    { name: "Bola de Fuego (Fireball)", level: 3, school: "Evocación", time: " action", range: "150 pies (45 m)", comp: "V, S, M (guano/azufre)", dur: "Instantánea", classes: "Hechicero, Mago", desc: "Estallido en esfera de 20 pies de radio. Salvación de Destreza o 8d6 de daño de fuego (mitad si supera).", higher: "+1d6 de daño por nivel superior a 3." },
     { name: "Relámpago (Lightning Bolt)", level: 3, school: "Evocación", time: "1 acción", range: "Personal (línea 100 pies)", comp: "V, S, M (piel/vidrio)", dur: "Instantánea", classes: "Hechicero, Mago", desc: "Línea eléctrica de 100x5 pies. Salvación de Destreza o 8d6 de daño eléctrico.", higher: "+1d6 por nivel superior a 3." },
     { name: "Contrahechizo (Counterspell)", level: 3, school: "Abjuración", time: "1 reacción", range: "60 pies", comp: "S", dur: "Instantánea", classes: "Brujo, Hechicero, Mago", desc: "Interrumpe conjuro de nivel 3 o inferior automáticamente. Nivel 4+ requiere prueba de característica (CD 10 + nivel).", higher: "Interrumpe automáticamente si el hueco usado es igual o superior al conjuro." },
     { name: "Guardianes Espirituales (Spirit Guardians)", level: 3, school: "Invocación", time: "1 acción", range: "Personal (15 pies)", comp: "V, S, M (símbolo sagrado)", dur: "Concentración, 10 min", classes: "Clérigo", desc: "Espíritus a 15 pies. Salvación de Sabiduría o 3d8 de daño radiante/necrótico. Velocidad enemiga reducida a la mitad.", higher: "+1d8 por nivel superior a 3." },
