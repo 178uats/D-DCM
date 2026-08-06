@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Grimorio & Tracker D&D 5E - iPod Touch</title>
+    <style>
+        :root {
+            --bg-color: #0f0f12;
+            --card-bg: #1a1a24;
+            --accent-gold: #d4af37;
+            --text-color: #e0e0e0;
+            --text-muted: #a0a0b0;
+            --border-color: #2a2a3a;
+            --active-blue: #3b82f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        /* Cabecera pegajosa */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(15, 15, 18, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 8px 10px;
+        }
+
+        h1 {
+            font-size: 15px;
+            color: var(--accent-gold);
+            margin: 0 0 6px 0;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Controles de Filtro y Buscador */
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 7px;
+            background: #252533;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: #fff;
+            font-size: 12px;
+            outline: none;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: var(--accent-gold);
+        }
+
+        /* SECCIÓN DE ESPACIOS DE CONJURO (TRACKER) */
+        .tracker-container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 12px;
+        }
+
+        .tracker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .tracker-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+        }
+
+        .btn-reset {
+            background: #a82323;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .slots-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .slot-box {
+            background: #222230;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 4px;
+            text-align: center;
+        }
+
+        .slot-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .slot-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-slot {
+            background: var(--border-color);
+            color: white;
+            border: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .slot-count {
+            font-size: 12px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        /* Contenedor Principal */
+        main {
+            padding: 10px;
+            max-width: 568px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            color: var(--accent-gold);
+            border-bottom: 1px solid var(--accent-gold);
+            padding-bottom: 4px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        /* Tarjeta de Conjuro */
+        .spell-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .spell-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 4px;
+            margin-bottom: 6px;
+        }
+
+        .spell-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .spell-school {
+            font-size: 11px;
+            color: var(--accent-gold);
+            font-style: italic;
+        }
+
+        .spell-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            background: rgba(0,0,0,0.2);
+            padding: 6px;
+            border-radius: 4px;
+        }
+
+        .spell-desc {
+            font-size: 12px;
+            margin-bottom: 6px;
+            text-align: justify;
+        }
+
+        .spell-higher {
+            font-size: 11px;
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 2px solid var(--accent-gold);
+            padding: 4px 6px;
+            margin-top: 6px;
+            color: #ddd;
+        }
+
+        /* Lista de Escuelas */
+        .school-list {
+            list-style: none;
+            padding: 0;
+            font-size: 12px;
+        }
+
+        .school-list li {
+            margin-bottom: 6px;
+            background: var(--card-bg);
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .school-list strong {
+            color: var(--accent-gold);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Grimorio & Tracker D&D 5E</h1>
+    <div class="controls">
+        <input type="text" id="searchInput" placeholder="Buscar conjuro por nombre..." onkeyup="filterSpells()">
+        <select id="levelFilter" onchange="filterSpells()">
+            <option value="all">Todos los Niveles</option>
+            <option value="rules">Reglas y Escuelas</option>
+            <option value="0">Trucos (Nivel 0)</option>
+            <option value="1">Nivel 1</option>
+            <option value="2">Nivel 2</option>
+            <option value="3">Nivel 3</option>
+            <option value="4">Nivel 4</option>
+            <option value="5">Nivel 5</option>
+            <option value="6">Nivel 6</option>
+            <option value="7">Nivel 7</option>
+            <option value="8">Nivel 8</option>
+            <option value="9">Nivel 9</option>
+        </select>
+    </div>
+</header>
+
+<main id="content">
+    <!-- TRACKER DE ESPACIOS DE CONJURO -->
+    <div class="tracker-container">
+        <div class="tracker-header">
+            <span class="tracker-title">Espacios de Conjuro</span>
+            <button class="btn-reset" onclick="resetSlots()">Descanso Largo</button>
+        </div>
+        <div class="slots-grid" id="slotsGrid">
+            <!-- Los contadores de Nivel 1 a 9 se generan con JavaScript -->
+        </div>
+    </div>
+
+    <!-- Reglas Básicas -->
+    <section id="rulesSection" class="filterable-item" data-level="rules">
+        <h2 class="section-title">Reglas Fundamentales</h2>
+        <div class="spell-card">
+            <p><strong>Estructura del Conjuro:</strong> Nombre, Nivel, Escuela, Tiempo de Lanzamiento, Alcance, Componentes (V, S, M), Duración, Clases y Descripción.</p>
+        </div>
+        <h2 class="section-title">Escuelas de Magia</h2>
+        <ul class="school-list">
+            <li><strong>Abjuración:</strong> Conjuros defensivos, barreras y anulación de magia.</li>
+            <li><strong>Adivinación:</strong> Revelación de secretos, premoniciones y localización.</li>
+            <li><strong>Evocación:</strong> Canalización de energías elementales y fuerza pura para daño o curación.</li>
+            <li><strong>Ilusión:</strong> Engaños visuales, auditivos y mentales.</li>
+            <li><strong>Encantamiento:</strong> Afecta las mentes de otros seres, induciendo estados o control.</li>
+            <li><strong>Necromancia:</strong> Manipulación de la energía vital, la muerte y los no-muertos.</li>
+            <li><strong>Transmutación:</strong> Alteración de las propiedades físicas de materia o criaturas.</li>
+            <li><strong>Invocación/Conjuración:</strong> Transportar objetos, criaturas o crear materia de la nada.</li>
+        </ul>
+    </section>
+
+    <h2 class="section-title" id="spellsTitle">Conjuros</h2>
+    <div id="spellsContainer"></div>
+</main>
+
+<script>
+// Configuración por defecto de ranuras máximas (4, 3, 3, 3, 3, 2, 2, 1, 1)
+const defaultMaxSlots = [4, 3, 3, 3, 3, 2, 2, 1, 1];
+let currentSlots = [...defaultMaxSlots];
+
+function initTracker() {
+    const grid = document.getElementById('slotsGrid');
+    grid.innerHTML = '';
+    for (let i = 1; i <= 9; i++) {
+        const slotBox = document.createElement('div');
+        slotBox.className = 'slot-box';
+        slotBox.innerHTML = `
+            <div class="slot-label">Nivel ${i}</div>
+            <div class="slot-controls">
+                <button class="btn-slot" onclick="changeSlot(${i - 1}, -1)">-</button>
+                <span class="slot-count" id="slot-${i}">${currentSlots[i - 1]}</span>
+                <button class="btn-slot" onclick="changeSlot(${i - 1}, 1)">+</button>
+            </div>
+        `;
+        grid.appendChild(slotBox);
+    }
+}
+
+function changeSlot(index, val) {
+    currentSlots[index] = Math.max(0, currentSlots[index] + val);
+    document.getElementById(`slot-${index + 1}`).innerText = currentSlots[index];
+}
+
+function resetSlots() {
+    currentSlots = [...defaultMaxSlots];
+    for (let i = 1; i <= 9; i++) {
+        document.getElementById(`slot-${i}`).innerText = currentSlots[i - 1];
+    }
+}
+
+// Base de datos de conjuros
+const spells = [
+    // Trucos (Nivel 0)
+    { name: "Agarre Electrizante (Shocking Grasp)", level: 0, school: "Evocación", time: "1 acción", range: "Toque", comp: "V, S", dur: "Instantánea", classes: "Mago, Hechicero", desc: "Un relámpago brota de tu mano. Ataque de conjuro cuerpo a cuerpo (ventaja si el objetivo lleva armadura de metal). Hace 1d8 de daño eléctrico y el objetivo no puede realizar reacciones hasta su siguiente turno.", higher: "El daño aumenta en 1d8 a nivel 5 (2d8), 11 (3d8) y 17 (4d8)." },
+    { name: "Descarga Mística (Eldritch Blast)", level: 0, school: "Evocación", time: "1 acción", range: "120 pies (36 m)", comp: "V, S", dur: "Instantánea", classes: "Brujo", desc: "Rayo de energía crepitante. Ataque a distancia que inflige 1d10 de daño de fuerza.", higher: "Crea más rayos: 2 a nivel 5, 3 a nivel 11 y 4 a nivel 17." },
+    { name: "Descarga de Fuego (Fire Bolt)", level: 0, school: "Evocación", time: "1 acción", range: "120 pies (36 m)", comp: "V, S", dur: "Instantánea", classes: "Mago, Hechicero", desc: "Mote de fuego a distancia que hace 1d10 de daño de fuego. Prende objetos inflamables no llevados puestos.", higher: "Aumenta en 1d10 a nivel 5 (2d10), 11 (3d10) y 17 (4d10)." },
+    { name: "Ilusión Menor (Minor Illusion)", level: 0, school: "Ilusión", time: "1 acción", range: "30 pies", comp: "S, M (lana)", dur: "1 minuto", classes: "Bardo, Hechicero, Brujo, Mago", desc: "Crea un sonido (susurro a rugido) o una imagen de objeto (máx. cubo de 5 pies).", higher: "No escala directamente en daño." },
+    { name: "Luz (Light)", level: 0, school: "Evocación", time: "1 acción", range: "Toque", comp: "V, M (luciérnaga/musgo)", dur: "1 hora", classes: "Bardo, Clérigo, Mago, Hechicero", desc: "Objeto emite luz brillante en radio de 20 pies y luz tenue en 20 pies adicionales.", higher: "N/A" },
+    { name: "Mano de Mago (Mage Hand)", level: 0, school: "Invocación", time: "1 acción", range: "30 pies", comp: "V, S", dur: "1 minuto", classes: "Bardo, Brujo, Hechicero, Mago", desc: "Mano espectral flotante. Puede manipular objetos, abrir puertas o verter viales. Máximo 10 libras. No puede atacar.", higher: "N/A" },
+    { name: "Prestidigitación (Prestidigitation)", level: 0, school: "Transmutación", time: "1 acción", range: "10 pies", comp: "V, S", dur: "Hasta 1 hora", classes: "Bardo, Brujo, Hechicero, Mago", desc: "Efectos mágicos menores: chispas, viento, olores, encender velas, limpiar/ensuciar objetos pequeños o enfriar/calentar comida.", higher: "N/A" },
+    { name: "Llama Sagrada (Sacred Flame)", level: 0, school: "Evocación", time: "1 acción", range: "60 pies", comp: "V, S", dur: "Instantánea", classes: "Clérigo", desc: "Resplandores caen sobre el objetivo. Salvación de Destreza (sin beneficio por cobertura) o recibe 1d8 de daño radiante.", higher: "Aumenta 1d8 a nivel 5 (2d8), 11 (3d8) y 17 (4d8)." },
+    { name: "Burlas Crueles (Vicious Mockery)", level: 0, school: "Encantamiento", time: "1 acción", range: "60 pies", comp: "V", dur: "Instantánea", classes: "Bardo", desc: "Insultos encantados. Salvación de Sabiduría o recibe 1d4 de daño psíquico y desventaja en su próxima tirada de ataque.", higher: "Aumenta 1d4 a nivel 5 (2d4), 11 (3d4) y 17 (4d4)." },
+    { name: "Orientación (Guidance)", level: 0, school: "Adivinación", time: "1 acción", range: "Toque", comp: "V, S", dur: "Concentración, 1 min", classes: "Clérigo, Druida", desc: "Una vez antes de terminar el conjuro, el objetivo suma 1d4 a una prueba de característica.", higher: "N/A" },
+
+    // Nivel 1
+    { name: "Armadura de Mago (Mage Armor)", level: 1, school: "Abjuración", time: "1 acción", range: "Toque", comp: "V, S, M (cuero)", dur: "8 horas", classes: "Hechicero, Mago", desc: "Fuerza protectora envuelve a objetivo sin armadura. CA base se convierte en 13 + Mod. Destreza.", higher: "N/A" },
+    { name: "Escudo (Shield)", level: 1, school: "Abjuración", time: "1 reacción", range: "Personal", comp: "V, S", dur: "1 asalto", classes: "Hechicero, Mago", desc: "+5 a la CA (incluyendo el ataque desencadenante) e inmunidad a Proyectil Mágico.", higher: "N/A" },
+    { name: "Proyectil Mágico (Magic Missile)", level: 1, school: "Evocación", time: "1 acción", range: "120 pies", comp: "V, S", dur: "Instantánea", classes: "Hechicero, Mago", desc: "Crea tres dardos que impactan automáticamente. Cada uno inflige 1d4+1 de daño de fuerza.", higher: "+1 dardo por cada nivel de hueco superior a 1." },
+    { name: "Curar Heridas (Cure Wounds)", level: 1, school: "Evocación", time: "1 acción", range: "Toque", comp: "V, S", dur: "Instantánea", classes: "Bardo, Clérigo, Druida, Paladín, Explorador", desc: "Restaura 1d8 + Mod. Aptitud Mágica a una criatura tocada. Sin efecto en no-muertos o autómatas.", higher: "+1d8 por cada nivel superior a 1." },
+    { name: "Palabra de Curación (Healing Word)", level: 1, school: "Evocación", time: "1 acción bonus", range: "60 pies", comp: "V", dur: "Instantánea", classes: "Bardo, Clérigo, Druida", desc: "Restaura 1d4 + Mod. Aptitud Mágica a vista dentro del alcance.", higher: "+1d4 por nivel superior a 1." },
+    { name: "Dormir (Sleep)", level: 1, school: "Encantamiento", time: "1 acción", range: "90 pies", comp: "V, S, M (arena/pétalos/grillo)", dur: "1 minuto", classes: "Bardo, Hechicero, Mago", desc: "Tira 5d8. Afecta a criaturas en radio de 20 pies por orden de PG actuales.", higher: "+2d8 por nivel superior a 1." },
+    { name: "Detectar Magia (Detect Magic) [Ritual]", level: 1, school: "Adivinación", time: "1 acción", range: "Personal", comp: "V, S", dur: "Concentración, 10 min", classes: "Bardo, Clérigo, Druida, Paladín, Explorador, Hechicero, Mago", desc: "Sientes presencia mágica a 30 pies. Usa tu acción para ver auras e identificar la escuela de magia.", higher: "N/A" },
+
+    // Nivel 2
+    { name: "Esfera Flameante (Flaming Sphere)", level: 2, school: "Evocación", time: "1 acción", range: "60 pies", comp: "V, S, M (sebo/azufre/carbón)", dur: "Concentración, 1 min", classes: "Druida, Mago", desc: "Esfera de 5 pies de diámetro. Salvación de Destreza a quienes terminen a 5 pies o reciben 2d6 de daño de fuego.", higher: "+1d6 por nivel superior a 2." },
+    { name: "Paso Brumoso (Misty Step)", level: 2, school: "Invocación", time: "1 acción bonus", range: "Personal", comp: "V", dur: "Instantánea", classes: "Brujo, Hechicero, Mago", desc: "Teletransporte instantáneo hasta 30 pies a un espacio desocupado visible.", higher: "N/A" },
+    { name: "Sugestión (Suggestion)", level: 2, school: "Encantamiento", time: "1 acción", range: "30 pies", comp: "V, M (lengua serpiente/miel)", dur: "Concentración, 8 horas", classes: "Bardo, Brujo, Hechicero, Mago", desc: "Influyes en una criatura con una orden razonable de 1-2 frases. Salvación de Sabiduría.", higher: "N/A" },
+    { name: "Invisibilidad (Invisibility)", level: 2, school: "Ilusión", time: "1 acción", range: "Toque", comp: "V, S, M (pestaña en goma)", dur: "Concentración, 1 hora", classes: "Bardo, Brujo, Hechicero, Mago", desc: "Objetivo es invisible. Termina si ataca o lanza un conjuro.", higher: "+1 criatura por nivel superior a 2." },
+    { name: "Arma Espiritual (Spiritual Weapon)", level: 2, school: "Evocación", time: "1 acción bonus", range: "60 pies", comp: "V, S", dur: "1 minuto", classes: "Clérigo", desc: "Arma flotante ataca cuerpo a cuerpo (1d8 + Mod.). Puedes moverla 20 pies y atacar como acción bonus.", higher: "+1d8 por cada dos niveles superiores a 2." },
+
+    // Nivel 3
+    { name: "Bola de Fuego (Fireball)", level: 3, school: "Evocación", time: "1 acción", range: "150 pies (45 m)", comp: "V, S, M (guano/azufre)", dur: "Instantánea", classes: "Hechicero, Mago", desc: "Estallido en esfera de 20 pies de radio. Salvación de Destreza o 8d6 de daño de fuego (mitad si supera).", higher: "+1d6 de daño por nivel superior a 3." },
+    { name: "Relámpago (Lightning Bolt)", level: 3, school: "Evocación", time: "1 acción", range: "Personal (línea 100 pies)", comp: "V, S, M (piel/vidrio)", dur: "Instantánea", classes: "Hechicero, Mago", desc: "Línea eléctrica de 100x5 pies. Salvación de Destreza o 8d6 de daño eléctrico.", higher: "+1d6 por nivel superior a 3." },
+    { name: "Contrahechizo (Counterspell)", level: 3, school: "Abjuración", time: "1 reacción", range: "60 pies", comp: "S", dur: "Instantánea", classes: "Brujo, Hechicero, Mago", desc: "Interrumpe conjuro de nivel 3 o inferior automáticamente. Nivel 4+ requiere prueba de característica (CD 10 + nivel).", higher: "Interrumpe automáticamente si el hueco usado es igual o superior al conjuro." },
+    { name: "Guardianes Espirituales (Spirit Guardians)", level: 3, school: "Invocación", time: "1 acción", range: "Personal (15 pies)", comp: "V, S, M (símbolo sagrado)", dur: "Concentración, 10 min", classes: "Clérigo", desc: "Espíritus a 15 pies. Salvación de Sabiduría o 3d8 de daño radiante/necrótico. Velocidad enemiga reducida a la mitad.", higher: "+1d8 por nivel superior a 3." },
+    { name: "Revivir (Revivify)", level: 3, school: "Necromancia", time: "1 acción", range: "Toque", comp: "V, S, M (diamantes 300po)", dur: "Instantánea", classes: "Clérigo, Paladín", desc: "Resucita a una criatura muerta en el último minuto con 1 PG.", higher: "N/A" },
+
+    // Nivel 4
+    { name: "Polimorfar (Polymorph)", level: 4, school: "Transmutación", time: "1 acción", range: "60 pies", comp: "V, S, M (oruga)", dur: "Concentración, 1 hora", classes: "Bardo, Druida, Hechicero, Mago", desc: "Transforma a un objetivo en una bestia de VD menor o igual a su nivel. Salvación de Sabiduría si es no voluntario.", higher: "N/A" },
+    { name: "Muro de Fuego (Wall of Fire)", level: 4, school: "Evocación", time: "1 acción", range: "120 pies", comp: "V, S, M (fósforo)", dur: "Concentración, 1 min", classes: "Druida, Hechicero, Mago", desc: "Muro recto de 60 pies o circular de 20 pies. Salvación de Destreza o 5d8 de daño de fuego al aparecer.", higher: "+1d8 por nivel superior a 4." },
+    { name: "Puerta Dimensional (Dimension Door)", level: 4, school: "Invocación", time: "1 acción", range: "500 pies", comp: "V", dur: "Instantánea", classes: "Bardo, Brujo, Hechicero, Mago", desc: "Teletransporte exacto dentro del alcance. Puedes llevar objetos y 1 criatura voluntaria.", higher: "N/A" },
+
+    // Nivel 5
+    { name: "Cono de Frío (Cone of Cold)", level: 5, school: "Evocación", time: "1 acción", range: "Personal (cono 60 pies)", comp: "V, S, M (cristal)", dur: "Instantánea", classes: "Hechicero, Mago", desc: "Cono de 60 pies. Salvación de Constitución o 8d8 de daño de frío (mitad si supera). Las víctimas se congelan.", higher: "+1d8 por nivel superior a 5." },
+    { name: "Mano de Bigby (Bigby's Hand)", level: 5, school: "Evocación", time: "1 acción", range: "120 pies", comp: "V, S, M (cáscara huevo/manopla)", dur: "Concentración, 1 min", classes: "Mago", desc: "Mano espectral grande. Realiza maniobras: Puño (4d8 daño de fuerza), Empuje, Agarre o Escudo.", higher: "+2d8 de daño por nivel superior a 5." },
+    { name: "Reanimar Muertos (Raise Dead)", level: 5, school: "Necromancia", time: "1 hora", range: "Toque", comp: "V, S, M (diamante 500po)", dur: "Instantánea", classes: "Clérigo, Paladín", desc: "Devuelve la vida a criatura muerta hace no más de 10 días con 1 PG. Cura venenos y enfermedades.", higher: "N/A" },
+
+    // Nivel 6
+    { name: "Rayo Desintegrador (Disintegrate)", level: 6, school: "Transmutación", time: "1 acción", range: "60 pies", comp: "V, S, M (imán/polvo)", dur: "Instantánea", classes: "Hechicero, Mago", desc: "Rayo verde. Salvación de Destreza o 10d6+40 de daño de fuerza. Si reduce a 0 PG, el objetivo es reducido a polvo.", higher: "+3d6 por nivel superior a 6." },
+    { name: "Sanar (Heal)", level: 6, school: "Evocación", time: "1 acción", range: "60 pies", comp: "V, S", dur: "Instantánea", classes: "Clérigo, Druida", desc: "Restaura 70 PG inmediatamente. Cura ceguera, sordera y enfermedades.", higher: "+10 PG por nivel superior a 6." },
+
+    // Nivel 7
+    { name: "Teleportación (Teleport)", level: 7, school: "Invocación", time: "1 acción", range: "10 pies", comp: "V", dur: "Instantánea", classes: "Bardo, Hechicero, Mago", desc: "Transporta hasta 8 criaturas a un destino conocido. La precisión depende de la familiaridad del lugar.", higher: "N/A" },
+    { name: "Dedo de la Muerte (Finger of Death)", level: 7, school: "Necromancia", time: "1 acción", range: "60 pies", comp: "V, S", dur: "Instantánea", classes: "Brujo, Hechicero, Mago", desc: "Salvación de Constitución o 7d8+30 de daño necrótico. Humanoides muertos renacen como zombis leales.", higher: "N/A" },
+
+    // Nivel 8
+    { name: "Terremoto (Earthquake)", level: 8, school: "Evocación", time: "1 acción", range: "500 pies", comp: "V, S, M (arcilla/tierra/piedra)", dur: "Concentración, 1 min", classes: "Clérigo, Druida, Hechicero", desc: "Temblor en radio de 100 pies. Terreno difícil, derriba criaturas e interrumpe concentración. 50 daño a estructuras.", higher: "N/A" },
+    { name: "Palabra de Poder: Ceguera (Power Word Stun)", level: 8, school: "Encantamiento", time: "1 acción", range: "60 pies", comp: "V", dur: "Instantánea", classes: "Bardo, Brujo, Hechicero, Mago", desc: "Aturde a criatura con 150 PG o menos. Salvación de Sabiduría al final de cada turno para liberarse.", higher: "N/A" },
+
+    // Nivel 9
+    { name: "Deseo (Wish)", level: 9, school: "Adivinación/Transmutación", time: "1 acción", range: "Personal", comp: "V", dur: "Instantánea", classes: "Hechicero, Mago", desc: "Duplica cualquier conjuro de nivel 8 o inferior sin requisitos. Permite deseos mayores bajo gran riesgo.", higher: "El pináculo absoluto de la magia." },
+    { name: "Lluvia de Meteoros (Meteor Swarm)", level: 9, school: "Evocación", time: "1 acción", range: "1 milla (1.6 km)", comp: "V, S", dur: "Instantánea", classes: "Hechicero, Mago", desc: "Cuatro orbes caen en esferas de 40 pies de radio. Salvación de Destreza o 20d6 de fuego + 20d6 contundente (40d6 total).", higher: "N/A" },
+    { name: "Palabra de Poder: Matar (Power Word Kill)", level: 9, school: "Encantamiento", time: "1 acción", range: "60 pies", comp: "V", dur: "Instantánea", classes: "Bardo, Brujo, Hechicero, Mago", desc: "Mata al instante a criatura vista con 100 PG o menos sin tirada de salvación.", higher: "N/A" },
+    { name: "Parar el Tiempo (Time Stop)", level: 9, school: "Transmutación", time: "1 acción", range: "Personal", comp: "V", dur: "Instantánea", classes: "Hechicero, Mago", desc: "Detiene el tiempo para los demás durante 1d4+1 turnos consecutivos.", higher: "N/A" }
+];
+
+function renderSpells(spellsToRender) {
+    const container = document.getElementById('spellsContainer');
+    container.innerHTML = '';
+
+    spellsToRender.forEach(spell => {
+        const card = document.createElement('div');
+        card.className = 'spell-card filterable-item';
+        card.setAttribute('data-level', spell.level);
+
+        card.innerHTML = `
+            <div class="spell-header">
+                <span class="spell-name">${spell.name}</span>
+                <span class="spell-school">${spell.school} (Nvl ${spell.level})</span>
+            </div>
+            <div class="spell-meta">
+                <div><strong>Tiempo:</strong> ${spell.time}</div>
+                <div><strong>Alcance:</strong> ${spell.range}</div>
+                <div><strong>Comp.:</strong> ${spell.comp}</div>
+                <div><strong>Duración:</strong> ${spell.dur}</div>
+                <div style="grid-column: span 2;"><strong>Clases:</strong> ${spell.classes}</div>
+            </div>
+            <div class="spell-desc">${spell.desc}</div>
+            ${spell.higher ? `<div class="spell-higher"><strong>Niveles Sup.:</strong> ${spell.higher}</div>` : ''}
+        `;
+        container.appendChild(card);
+    });
+}
+
+function filterSpells() {
+    const searchText = document.getElementById('searchInput').value.toLowerCase();
+    const selectedLevel = document.getElementById('levelFilter').value;
+    const rulesSection = document.getElementById('rulesSection');
+    const spellsTitle = document.getElementById('spellsTitle');
+
+    if (selectedLevel === 'rules' || selectedLevel === 'all') {
+        rulesSection.style.display = 'block';
+    } else {
+        rulesSection.style.display = 'none';
+    }
+
+    if (selectedLevel === 'rules') {
+        spellsTitle.style.display = 'none';
+        document.getElementById('spellsContainer').style.display = 'none';
+        return;
+    } else {
+        spellsTitle.style.display = 'block';
+        document.getElementById('spellsContainer').style.display = 'block';
+    }
+
+    const filtered = spells.filter(spell => {
+        const matchesName = spell.name.toLowerCase().includes(searchText) || spell.desc.toLowerCase().includes(searchText);
+        const matchesLevel = (selectedLevel === 'all') || (spell.level.toString() === selectedLevel);
+        return matchesName && matchesLevel;
+    });
+
+    renderSpells(filtered);
+}
+
+// Inicializar la aplicación
+initTracker();
+renderSpells(spells);
+</script>
+</body>
+</html>
